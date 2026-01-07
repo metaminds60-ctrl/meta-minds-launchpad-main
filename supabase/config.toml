@@ -1,0 +1,4 @@
+project_id = "rqsomusgeawpofpcyhkt"
+
+[functions.newsletter-subscribe]
+verify_jwt = false
