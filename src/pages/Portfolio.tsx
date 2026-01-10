@@ -3,100 +3,175 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { 
   ExternalLink, ArrowRight, Filter, X,
-  Code, Search, TrendingUp, Palette
+  Code, Search, TrendingUp, Palette, Globe,
+  Briefcase, ShoppingBag, Plane, Cpu
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import AnimatedSection from '@/components/AnimatedSection';
 
+// Updated categories to match all project types
 const categories = [
   { id: 'all', label: 'All Projects', icon: Filter },
   { id: 'web', label: 'Web Development', icon: Code },
   { id: 'seo', label: 'SEO', icon: Search },
   { id: 'marketing', label: 'Digital Marketing', icon: TrendingUp },
-  { id: 'design', label: 'Design', icon: Palette },
+  { id: 'software', label: 'Software', icon: Cpu },
+  { id: 'ecommerce', label: 'E-commerce', icon: ShoppingBag },
+  { id: 'travel', label: 'Travel', icon: Plane },
+  { id: 'business', label: 'Business', icon: Briefcase },
 ];
 
 const projects = [
   {
     id: 1,
-    title: 'TechStart E-commerce Platform',
-    category: 'web',
-    description: 'Complete e-commerce solution built with Next.js and Shopify integration.',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop',
-    results: ['300% increase in conversions', '$2M+ revenue generated', '50% faster load times'],
-    technologies: ['Next.js', 'Shopify', 'Tailwind CSS'],
-    link: '#',
+    title: 'MetaMinds – AI-Driven Digital Marketing Agency Website',
+    category: 'marketing',
+    description: 'A conversion-focused digital marketing agency website built to showcase AI-powered marketing services, generate qualified leads, and establish strong online brand authority.',
+    image: '/portfolio/metaminds.jpg',
+    results: [
+      '3x increase in inbound leads',
+      'Higher brand credibility and trust',
+      'Improved SEO visibility'
+    ],
+    technologies: ['React', 'Vite', 'Tailwind CSS', 'SEO Optimization', 'UI/UX Design', 'Lead Generation', 'Digital Marketing'],
+    tags: ['Digital Marketing', 'Lead Generation', 'SEO', 'React', 'UI/UX'],
+    link: 'https://metaminds.online'
   },
   {
     id: 2,
-    title: 'GrowthLab SEO Campaign',
-    category: 'seo',
-    description: 'Comprehensive SEO strategy that achieved page one rankings for 50+ keywords.',
-    image: 'https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=800&h=600&fit=crop',
-    results: ['Page 1 for 50+ keywords', '400% organic traffic increase', '200% lead generation boost'],
-    technologies: ['Technical SEO', 'Content Strategy', 'Link Building'],
-    link: '#',
+    title: 'WebMinds – Website Development Services Platform',
+    category: 'web',
+    description: 'A high-performance website development services platform designed to attract business clients, showcase professional web solutions, and convert visitors into qualified leads.',
+    image: '/portfolio/webminds.jpg',
+    results: [
+      '4x increase in lead inquiries',
+      '65% improvement in page load speed',
+      'Higher client engagement and conversion rate'
+    ],
+    technologies: ['React', 'Vite', 'Tailwind CSS', 'SEO Optimization', 'UI/UX Design', 'Performance'],
+    tags: ['Web Development', 'React', 'SEO', 'Performance', 'UI/UX'],
+    link: 'https://webminds-main.vercel.app/',
   },
   {
     id: 3,
-    title: 'FinanceHub Brand Identity',
-    category: 'design',
-    description: 'Complete brand redesign including logo, guidelines, and marketing materials.',
-    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop',
-    results: ['40% brand recognition increase', 'Award-winning design', 'Consistent brand presence'],
-    technologies: ['Brand Strategy', 'Logo Design', 'UI/UX'],
-    link: '#',
+    title: 'New Al Madina Travels – Umrah & Hajj Booking Website',
+    category: 'travel',
+    description: 'A professional travel agency website designed for Umrah and Hajj services, optimized for lead generation, trust building, and mobile-friendly user experience.',
+    image: '/portfolio/new-al-madina-travels.jpg',
+    results: [
+      'Higher inquiry conversion rate',
+      'Improved mobile user engagement',
+      'Better online booking visibility'
+    ],
+    technologies: ['React', 'Tailwind CSS', 'Form Integrations', 'SEO', 'Mobile Optimization', 'Booking System'],
+    tags: ['Travel', 'Booking System', 'SEO', 'React', 'Lead Forms'],
+    link: 'https://www.newalmadinatravels.com/'
   },
   {
     id: 4,
-    title: 'HealthPlus Marketing Campaign',
-    category: 'marketing',
-    description: 'Multi-channel digital marketing campaign with PPC and social media.',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop',
-    results: ['5x ROI on ad spend', '10K+ leads generated', '80% lower CPA'],
-    technologies: ['Google Ads', 'Meta Ads', 'Analytics'],
-    link: '#',
+    title: 'DU Graphics & Printers – Business Website',
+    category: 'business',
+    description: 'A modern business website built for a printing company to showcase services, portfolio, and convert visitors into B2B clients.',
+    image: '/portfolio/dugraphics-printers.jpg',
+    results: [
+      'More client inquiries',
+      'Improved brand image',
+      'Better service visibility'
+    ],
+    technologies: ['WordPress', 'UI/UX Design', 'Business Website', 'SEO', 'B2B Marketing'],
+    tags: ['Business Website', 'WordPress', 'B2B', 'SEO', 'Printing'],
+    link: 'https://dugraphicsprinters.com/'
   },
   {
     id: 5,
-    title: 'EduLearn Platform',
-    category: 'web',
-    description: 'Learning management system with course creation and student tracking.',
-    image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&h=600&fit=crop',
-    results: ['50K+ active users', '99.9% uptime', '4.9/5 user rating'],
-    technologies: ['React', 'Node.js', 'PostgreSQL'],
-    link: '#',
+    title: 'SEO Agency – Lead Generation Website',
+    category: 'seo',
+    description: 'An SEO-optimized agency website built to rank for competitive keywords and convert organic traffic into paying clients.',
+    image: '/portfolio/seo-agency-website.jpg',
+    results: [
+      'Higher search rankings',
+      'More organic leads',
+      'Improved website authority'
+    ],
+    technologies: ['SEO Strategy', 'On-Page SEO', 'Technical SEO', 'Content Marketing', 'Link Building', 'Keyword Research'],
+    tags: ['SEO Agency', 'Lead Generation', 'SEO Optimization', 'Keyword Ranking', 'Organic Traffic'],
+    link: '#'
   },
   {
     id: 6,
-    title: 'RestaurantPro Website',
-    category: 'web',
-    description: 'Modern restaurant website with online ordering and reservation system.',
-    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&h=600&fit=crop',
-    results: ['200% online orders increase', 'Mobile-first design', 'Integrated POS'],
-    technologies: ['WordPress', 'WooCommerce', 'Custom Theme'],
-    link: '#',
+    title: 'Makkah Travels – Travel Services Website',
+    category: 'travel',
+    description: 'A conversion-optimized travel services website designed for Umrah packages, inquiries, and trust-based user experience.',
+    image: '/portfolio/makkah-travels.jpg',
+    results: [
+      'Increased Umrah inquiries',
+      'Higher trust from customers',
+      'Better mobile performance'
+    ],
+    technologies: ['Web Design', 'Lead Forms', 'SEO', 'UI/UX', 'Trust Building', 'Mobile First'],
+    tags: ['Travel Services', 'Umrah', 'Lead Forms', 'Mobile UX', 'Trust Building'],
+    link: '#'
   },
   {
     id: 7,
-    title: 'SaaS Startup SEO',
-    category: 'seo',
-    description: 'B2B SaaS SEO strategy focusing on high-intent commercial keywords.',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop',
-    results: ['150% MRR growth', 'Top 3 for 30 keywords', '60% reduction in CAC'],
-    technologies: ['B2B SEO', 'Content Marketing', 'CRO'],
-    link: '#',
+    title: 'Ragini – Online Fashion Store',
+    category: 'ecommerce',
+    description: 'A stylish e-commerce fashion store designed to showcase products, improve shopping experience, and increase online sales.',
+    image: '/portfolio/ragini-fashion-store.jpg',
+    results: [
+      'Improved product presentation',
+      'Higher customer engagement',
+      'Better conversion rate'
+    ],
+    technologies: ['E-commerce', 'Product UI', 'UX Optimization', 'Shopping Cart', 'Payment Gateway', 'Inventory Management'],
+    tags: ['E-commerce', 'Fashion Store', 'Product UI', 'Shopping Cart', 'Online Sales'],
+    link: 'https://ragini.pk/'
   },
   {
     id: 8,
-    title: 'Fashion Brand Campaign',
-    category: 'marketing',
-    description: 'Influencer marketing and social media campaign for fashion brand launch.',
-    image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=600&fit=crop',
-    results: ['1M+ impressions', '50K followers gained', '300% engagement increase'],
-    technologies: ['Instagram', 'TikTok', 'Influencer Marketing'],
-    link: '#',
+    title: 'Naz-o-Nakhre – Fashion & Beauty Brand Website',
+    category: 'ecommerce',
+    description: 'A visually rich fashion and beauty brand website designed to highlight products, storytelling, and social media presence.',
+    image: '/portfolio/naz-o-nakhre.jpg',
+    results: [
+      'Stronger brand identity',
+      'Higher social engagement',
+      'Improved online visibility'
+    ],
+    technologies: ['UI/UX Design', 'Branding', 'Web Design', 'Social Integration', 'Visual Storytelling'],
+    tags: ['Fashion Brand', 'Beauty', 'Brand Identity', 'UI/UX', 'Social Media'],
+    link: 'https://nazonakhre.store/'
+  },
+  {
+    id: 9,
+    title: 'Inventory Billing System',
+    category: 'software',
+    description: 'A custom inventory and billing system designed to manage products, sales, invoices, and customer records efficiently.',
+    image: '/portfolio/inventory-billing-system.jpg',
+    results: [
+      'Automated billing process',
+      'Reduced manual errors',
+      'Improved business efficiency'
+    ],
+    technologies: ['React', 'Node.js', 'Database Management', 'Business Logic', 'Reporting', 'Invoice System'],
+    tags: ['Inventory System', 'Billing Software', 'React', 'Node.js', 'Business Automation'],
+    link: '#'
+  },
+  {
+    id: 10,
+    title: 'Inventory Management System',
+    category: 'software',
+    description: 'A powerful inventory management platform that tracks stock levels, suppliers, and reports with role-based access.',
+    image: '/portfolio/inventory-management-system.jpg',
+    results: [
+      'Accurate stock tracking',
+      'Better supply chain management',
+      'Reduced inventory loss'
+    ],
+    technologies: ['React', 'Database Systems', 'Admin Dashboard', 'Reporting', 'Stock Management', 'Supplier Portal'],
+    tags: ['Inventory Management', 'Stock Control', 'Dashboard', 'Reporting', 'Supply Chain'],
+    link: '#'
   },
 ];
 
@@ -144,19 +219,19 @@ const Portfolio = () => {
         </div>
       </section>
 
-      {/* Filter Section */}
+      {/* Filter Section with Scrollbar */}
       <section className="py-8 sticky top-16 lg:top-20 z-30 bg-background/80 backdrop-blur-xl border-b border-border">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
             {categories.map((category) => (
               <motion.button
                 key={category.id}
                 onClick={() => setActiveCategory(category.id)}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                className={`flex-shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   activeCategory === category.id
-                    ? 'bg-gradient-primary text-primary-foreground'
+                    ? 'bg-gradient-primary text-primary-foreground shadow-lg'
                     : 'bg-muted/50 text-muted-foreground hover:text-foreground hover:bg-muted'
                 }`}
               >
@@ -188,7 +263,7 @@ const Portfolio = () => {
                   <motion.div
                     whileHover={{ y: -5 }}
                     onClick={() => setSelectedProject(project)}
-                    className="group cursor-pointer rounded-2xl glass-card overflow-hidden h-full"
+                    className="group cursor-pointer rounded-2xl glass-card overflow-hidden h-full flex flex-col"
                   >
                     <div className="relative overflow-hidden aspect-[4/3]">
                       <img
@@ -204,19 +279,38 @@ const Portfolio = () => {
                         </span>
                       </div>
                     </div>
-                    <div className="p-6">
-                      <h3 className="font-heading text-xl font-semibold mb-2 group-hover:text-primary transition-colors">
+                    <div className="p-6 flex-grow">
+                      <h3 className="font-heading text-xl font-semibold mb-2 group-hover:text-primary transition-colors line-clamp-2">
                         {project.title}
                       </h3>
                       <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
                         {project.description}
                       </p>
-                      <div className="flex flex-wrap gap-2">
-                        {project.technologies.slice(0, 3).map((tech) => (
-                          <span key={tech} className="text-xs px-2 py-1 rounded-md bg-muted text-muted-foreground">
-                            {tech}
-                          </span>
-                        ))}
+                      
+                      {/* Tags Section - Updated */}
+                      <div className="mb-4">
+                        <div className="flex flex-wrap gap-2">
+                          {project.tags?.map((tag) => (
+                            <span 
+                              key={tag} 
+                              className="text-xs px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-colors cursor-default"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      
+                      <div className="mt-4 pt-4 border-t border-border/50">
+                        <div className="flex items-center justify-between">
+                          <div className="text-xs text-muted-foreground">
+                            {project.technologies.length} technologies
+                          </div>
+                          <div className="flex items-center text-sm text-primary font-medium">
+                            View Details
+                            <ArrowRight className="ml-1 w-4 h-4" />
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </motion.div>
@@ -227,7 +321,7 @@ const Portfolio = () => {
         </div>
       </section>
 
-      {/* Project Modal */}
+      {/* Project Modal with Live Preview Button */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -242,7 +336,7 @@ const Portfolio = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl glass-card"
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl glass-card"
             >
               <button
                 onClick={() => setSelectedProject(null)}
@@ -261,9 +355,26 @@ const Portfolio = () => {
               </div>
 
               <div className="p-8 -mt-16 relative">
-                <span className="inline-block px-3 py-1 rounded-full bg-primary/20 text-primary text-sm font-medium mb-4">
-                  {categories.find(c => c.id === selectedProject.category)?.label}
-                </span>
+                <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+                  <span className="inline-block px-4 py-2 rounded-full bg-primary/20 text-primary text-sm font-medium">
+                    {categories.find(c => c.id === selectedProject.category)?.label}
+                  </span>
+                  
+                  {/* Live Project Button */}
+                  {selectedProject.link && selectedProject.link !== '#' && (
+                    <a 
+                      href={selectedProject.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-primary text-primary-foreground text-sm font-medium hover:shadow-lg transition-all"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <Globe className="w-4 h-4" />
+                      View Live Project
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  )}
+                </div>
                 
                 <h2 className="font-heading text-3xl font-bold mb-4">
                   {selectedProject.title}
@@ -272,6 +383,18 @@ const Portfolio = () => {
                 <p className="text-muted-foreground mb-6">
                   {selectedProject.description}
                 </p>
+
+                {/* Tags in Modal */}
+                <div className="mb-6">
+                  <h3 className="font-heading text-lg font-semibold mb-3">Project Tags</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedProject.tags?.map((tag) => (
+                      <span key={tag} className="px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 text-sm">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
 
                 <div className="mb-6">
                   <h3 className="font-heading text-lg font-semibold mb-3">Key Results</h3>
@@ -285,24 +408,37 @@ const Portfolio = () => {
                   </ul>
                 </div>
 
-                <div className="mb-6">
+                <div className="mb-8">
                   <h3 className="font-heading text-lg font-semibold mb-3">Technologies Used</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedProject.technologies.map((tech) => (
-                      <span key={tech} className="px-3 py-1 rounded-full bg-muted text-sm">
+                      <span key={tech} className="px-4 py-2 rounded-full bg-muted text-sm">
                         {tech}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="flex gap-4">
+                <div className="flex flex-wrap gap-4">
                   <Link to="/contact">
-                    <Button className="bg-gradient-primary text-primary-foreground">
+                    <Button className="bg-gradient-primary text-primary-foreground px-6">
                       Start Similar Project
                       <ArrowRight className="ml-2 w-4 h-4" />
                     </Button>
                   </Link>
+                  
+                  {selectedProject.link && selectedProject.link !== '#' && (
+                    <a 
+                      href={selectedProject.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button variant="outline" className="gap-2">
+                        <ExternalLink className="w-4 h-4" />
+                        Visit Website
+                      </Button>
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>
