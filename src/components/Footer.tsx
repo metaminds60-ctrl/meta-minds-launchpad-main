@@ -10,7 +10,6 @@ import {
   Facebook,
   ArrowUpRight
 } from 'lucide-react';
-import logo from '@/assets/logo.png';
 
 const footerLinks = {
   services: [
@@ -47,48 +46,51 @@ const Footer = () => {
 
   return (
     <footer className="relative bg-background-secondary border-t border-border">
-      {/* Background gradient */}
+      {/* Background glow */}
       <div className="absolute inset-0 bg-radial-gradient opacity-30 pointer-events-none" />
-      
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* Main Footer Content */}
-        <div className="py-16 lg:py-20">
+        <div className="py-12 lg:py-14"> {/* SLIMMED */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
+
             {/* Brand Column */}
             <div className="lg:col-span-2">
-              <Link to="/" className="inline-block mb-6 group">
+              <Link to="/" className="inline-block mb-4 group">
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  whileHover={{ scale: 1.03 }}
-                  className="relative flex items-center"
+                  transition={{ duration: 0.4 }}
+                  className="relative"
                 >
-                  {/* Glow effect behind logo - slightly stronger in footer */}
-                  <motion.div 
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 0.6 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
-                    className="absolute -inset-3 rounded-full group-hover:opacity-90 transition-opacity duration-300 blur-lg"
-                    style={{
-                      background: 'radial-gradient(circle, rgba(0, 245, 212, 0.28) 0%, transparent 70%)',
-                      boxShadow: '0 0 20px rgba(0, 245, 212, 0.32), 0 0 40px rgba(0, 245, 212, 0.16)',
-                    }}
-                  />
-                  <img 
-                    src={logo} 
-                    alt="Meta Minds Logo" 
-                    className="relative z-10 w-[100px] sm:w-[115px] object-contain"
-                  />
+                  <h2 className="text-2xl font-heading font-bold tracking-tight text-white">
+                    Meta Minds
+                  </h2>
+                  <p className="text-sm text-muted-foreground">
+                    Premier Digital Agency
+                  </p>
                 </motion.div>
               </Link>
-              <p className="text-muted-foreground mb-6 max-w-sm leading-relaxed">
+
+              <p className="text-muted-foreground mb-5 max-w-sm leading-relaxed">
                 Building ultra-modern websites and ROI-driven digital marketing strategies 
                 for brands that want to dominate their market.
               </p>
-              
+
+              {/* Trust Icons */}
+              <div className="flex items-center gap-3 mb-6">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-muted/40 border border-border text-muted-foreground">
+                  Google Partner
+                </span>
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-muted/40 border border-border text-muted-foreground">
+                  Meta Ads
+                </span>
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-muted/40 border border-border text-muted-foreground">
+                  Shopify Expert
+                </span>
+              </div>
+
               {/* Contact Info */}
               <div className="space-y-3">
                 <a 
@@ -104,7 +106,7 @@ const Footer = () => {
                   className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors group"
                 >
                   <Phone size={18} className="text-primary" />
-                  <span>+1 (234) 567-890</span>
+                  <span>+92 (345) 0020-885</span>
                   <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                 </a>
                 <div className="flex items-center gap-3 text-muted-foreground">
@@ -132,16 +134,13 @@ const Footer = () => {
               </div>
             </div>
 
-            {/* Services Links */}
+            {/* Services */}
             <div>
               <h3 className="font-heading font-semibold text-foreground mb-4">Services</h3>
               <ul className="space-y-3">
                 {footerLinks.services.map((link) => (
                   <li key={link.name}>
-                    <Link
-                      to={link.href}
-                      className="text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1 group"
-                    >
+                    <Link to={link.href} className="text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1 group">
                       {link.name}
                       <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                     </Link>
@@ -150,16 +149,13 @@ const Footer = () => {
               </ul>
             </div>
 
-            {/* Company Links */}
+            {/* Company */}
             <div>
               <h3 className="font-heading font-semibold text-foreground mb-4">Company</h3>
               <ul className="space-y-3">
                 {footerLinks.company.map((link) => (
                   <li key={link.name}>
-                    <Link
-                      to={link.href}
-                      className="text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1 group"
-                    >
+                    <Link to={link.href} className="text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1 group">
                       {link.name}
                       <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                     </Link>
@@ -168,16 +164,13 @@ const Footer = () => {
               </ul>
             </div>
 
-            {/* Resources Links */}
+            {/* Resources */}
             <div>
               <h3 className="font-heading font-semibold text-foreground mb-4">Resources</h3>
               <ul className="space-y-3">
                 {footerLinks.resources.map((link) => (
                   <li key={link.name}>
-                    <Link
-                      to={link.href}
-                      className="text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1 group"
-                    >
+                    <Link to={link.href} className="text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1 group">
                       {link.name}
                       <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                     </Link>
@@ -185,11 +178,12 @@ const Footer = () => {
                 ))}
               </ul>
             </div>
+
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="py-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="py-5 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
             © {currentYear} Meta Minds. All rights reserved.
           </p>
@@ -202,6 +196,7 @@ const Footer = () => {
             </Link>
           </div>
         </div>
+
       </div>
     </footer>
   );

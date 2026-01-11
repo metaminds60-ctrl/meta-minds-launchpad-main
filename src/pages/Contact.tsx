@@ -106,7 +106,7 @@ const Contact = () => {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        placeholder="+1 (234) 567-890"
+                        placeholder="+92 (345) 0020-885"
                         className="bg-muted/50 border-border"
                       />
                     </div>
@@ -183,7 +183,7 @@ const Contact = () => {
                       <Phone className="w-5 h-5" />
                     </div>
                     <div>
-                      <p className="font-medium group-hover:text-primary transition-colors">+1 (234) 567-890</p>
+                      <p className="font-medium group-hover:text-primary transition-colors">+92 (345) 0020-885</p>
                       <p className="text-sm text-muted-foreground">Mon-Fri 9am-6pm</p>
                     </div>
                   </a>

@@ -77,7 +77,7 @@ const TestimonialsCarousel = ({ testimonials, className }: TestimonialsCarouselP
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="h-full"
               >
-                <div className="relative h-full p-8 md:p-10 rounded-3xl bg-card/50 backdrop-blur-sm border border-border/50 group hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-500 ease-out overflow-hidden">
+                <div className="relative h-full p-8 md:p-10 rounded-3xl bg-card/50 backdrop-blur-sm border border-border/50 group hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-500 ease-out overflow-hidden flex flex-col">
                   {/* Quote Icon */}
                   <div className="absolute top-6 left-6 w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center shadow-lg shadow-primary/20">
                     <Quote className="w-6 h-6 text-primary-foreground" />
@@ -101,7 +101,7 @@ const TestimonialsCarousel = ({ testimonials, className }: TestimonialsCarouselP
                   )}
 
                   {/* Quote Text */}
-                  <p className="text-muted-foreground/90 italic leading-relaxed mb-8 line-clamp-4 text-base md:text-lg">
+                  <p className="text-muted-foreground/90 italic leading-relaxed mb-8 text-base md:text-lg min-h-[120px]">
                     "{testimonial.quote}"
                   </p>
 

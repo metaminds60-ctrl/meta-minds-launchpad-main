@@ -16,10 +16,10 @@ const values = [
 ];
 
 const team = [
-  { name: 'Mian Mujahid', role: 'Founder & CEO', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face', bio: 'Digital marketing visionary with 10+ years of experience scaling brands.' },
-  { name: 'Sarah Ahmed', role: 'Head of Development', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop&crop=face', bio: 'Full-stack expert specializing in React, Next.js, and scalable architectures.' },
-  { name: 'James Chen', role: 'SEO Director', image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face', bio: 'Technical SEO specialist who has ranked 500+ websites on page one.' },
-  { name: 'Emily Watson', role: 'Creative Director', image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face', bio: 'Award-winning designer crafting memorable brand experiences.' },
+  { name: 'Mian Mujahid', role: 'Founder & CEO', image: "/about/ceo.jpg", bio: 'Digital marketing visionary with 10+ years of experience scaling brands.' },
+  { name: 'Sarah Ahmed', role: 'Head of Development', image: "/about/Sarah.jpg", bio: 'Full-stack expert specializing in React, Next.js, and scalable architectures.' },
+  { name: 'Mr Hamza', role: 'SEO Director', image: "/about/hamza.jpg", bio: 'Technical SEO specialist who has ranked 500+ websites on page one.' },
+  { name: 'Maham Makhdoom', role: 'Creative Director', image: "/about/maham.jpg", bio: 'Award-winning designer crafting memorable brand experiences.' },
 ];
 
 const milestones = [

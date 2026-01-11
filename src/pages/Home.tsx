@@ -39,13 +39,50 @@ const stats = [
 ];
 
 const testimonials = [
-  { name: 'Sarah Chen', role: 'CEO, TechStart', quote: 'Meta Minds transformed our online presence. Our conversions increased by 300% within 3 months.', rating: 5 },
-  { name: 'Michael Torres', role: 'Founder, GrowthLab', quote: 'The best investment we made. Their SEO expertise put us on the first page of Google.', rating: 5 },
-  { name: 'Emily Watson', role: 'Marketing Director', quote: 'Professional, creative, and results-driven. Highly recommend their services.', rating: 5 },
-  { name: 'James Park', role: 'CTO, InnovateTech', quote: 'Their web development team built us a blazing-fast site that loads in under 2 seconds. Game changer!', rating: 5 },
-  { name: 'Lisa Rodriguez', role: 'Owner, Bloom Boutique', quote: 'Our e-commerce sales doubled after they redesigned our Shopify store. Incredible ROI.', rating: 5 },
-  { name: 'David Kim', role: 'VP Marketing, ScaleUp', quote: 'The PPC campaigns they manage consistently deliver 5x ROAS. True experts in digital advertising.', rating: 5 },
+  {
+    name: 'Farhan Basharat',
+    role: 'Founder, Al-Madina Travels',
+    quote: 'Meta Minds built us a beautiful travel website that doubled our Umrah inquiries within weeks. Highly professional and trustworthy team.',
+    rating: 5,
+    avatar: '/testimonials/farhan.jpg'
+  },
+  {
+    name: 'Sarah Chen',
+    role: 'CEO, TechStart',
+    quote: 'Meta Minds transformed our online presence. Our conversions increased by 300% within just 3 months.',
+    rating: 5,
+    avatar: '/testimonials/Sarah.jpg'
+  },
+  {
+    name: 'Michael Torres',
+    role: 'Founder, GrowthLab',
+    quote: 'The best investment we made. Their SEO expertise put us on the first page of Google and our leads exploded.',
+    rating: 5,
+    avatar: '/testimonials/Michael.jpg'
+  },
+  {
+    name: 'Hira Khan',
+    role: 'Brand Manager, Ragini.pk',
+    quote: 'Our fashion store looks premium and converts much better after Meta Minds redesigned everything. Amazing attention to detail.',
+    rating: 5,
+    avatar: '/testimonials/Hira.jpg'
+  },
+  {
+    name: 'David Kim',
+    role: 'VP Marketing, ScaleUp',
+    quote: 'The PPC campaigns they manage consistently deliver over 5x ROAS. True experts in digital advertising.',
+    rating: 5,
+    avatar: '/testimonials/David.jpg'
+  },
+  {
+    name: 'Mr Daniyal',
+    role: 'Director, DU Graphics & Printers',
+    quote: 'They gave our printing business a strong online presence that brings in regular B2B clients now.',
+    rating: 5,
+    avatar: '/testimonials/daniyal.jpg'
+  }
 ];
+
 
 const clientLogos = [
   { name: 'TechStart', icon: <Rocket className="w-5 h-5" /> },
