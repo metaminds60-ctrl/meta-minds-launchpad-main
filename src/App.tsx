@@ -16,6 +16,7 @@ import DigitalProduct from "./pages/DigitalProduct";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 // Admin imports
 import AdminGuard from "./admin/AdminGuard";
@@ -88,6 +89,7 @@ const App = () => (
                     <EditBlog />
                   </AdminLayout>
                 </AdminGuard>
+          
               }
             />
 
@@ -95,6 +97,7 @@ const App = () => (
             <Route path="*" element={<Layout><NotFound /></Layout>} />
           </Routes>
         </BrowserRouter>
+        <WhatsAppButton />
       </TooltipProvider>
     </QueryClientProvider>
   </HelmetProvider>
